@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alísio céu vivo</title>
-<meta name="claude:search" content="Private jet charter app in Portuguese with five tabs: home, fleet, fly, services and return flights. People drag the sun to pick the departure hour, choose a seat by the view from its window and push a throttle to send a request; they also compare seven aircraft, pack bags, turn a night globe of destinations and watch return flight prices fall. Photographic, big type, skies lit by the real sun.">
+<meta name="description" content="Demonstração de app para voos privados, em seis idiomas.">
+<meta property="og:title" content="Alísio, voos privados"><meta property="og:description" content="Demonstração de app para voos privados, em seis idiomas."><meta property="og:type" content="website"><meta property="og:url" content="https://schedulos.github.io/alisio-demo"><meta property="og:image" content="https://schedulos.github.io/alisio-demo/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-130%20-130%20260%20260%22%3E%3Crect%20x%3D%22-130%22%20y%3D%22-130%22%20width%3D%22260%22%20height%3D%22260%22%20rx%3D%2258%22%20fill%3D%22%230c2a4a%22/%3E%3CclipPath%20id%3D%22a%22%3E%3Cellipse%20rx%3D%2287.5%22%20ry%3D%2263.5%22/%3E%3C/clipPath%3E%3CclipPath%20id%3D%22b%22%3E%3Cpath%20d%3D%22M-110%20-90H110V-60L60%20-45L48%20-8L24%206L-110%2034Z%22/%3E%3C/clipPath%3E%3Cg%20color%3D%22%23fff%22%3E%3Cellipse%20rx%3D%2293.5%22%20ry%3D%2269.5%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%2213%22/%3E%3Cg%20clip-path%3D%22url%28%23b%29%22%3E%3Ccircle%20cx%3D%22-13%22%20cy%3D%2215%22%20r%3D%2235%22%20fill%3D%22%23ff5a1f%22/%3E%3C/g%3E%3Cg%20clip-path%3D%22url%28%23a%29%22%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M-110%2043L26%2014.5C40%2011.5%2047%204.5%2051%20-6L61%20-31H68.5C66.5%20-7%2062%207%2049%2016.5C37%2025%2012%2032%20-24%2047L-110%2086Z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <style>
 /* IDEA the hour of the flight paints everything. Five sections, an ordinary scroll in each, tabs at the bottom.
@@ -30,14 +31,14 @@ h1,h2,h3,.w{font-stretch:114%;font-weight:560;letter-spacing:-.015em;line-height
 #topo{position:absolute;inset:0 0 auto;z-index:20;height:64px;padding:0 var(--pad);display:flex;align-items:center;gap:14px;color:#fff;--claude-color:currentColor;--claude-background:transparent}
 #marca{display:flex;align-items:center;gap:10px;min-height:44px;font-size:20px;max-width:46vw}#marca b{font-weight:640;font-stretch:118%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#marca.lg{font-size:15px;line-height:1.12;text-align:start;max-width:52vw}#marca.lg b{white-space:normal}
 #marca .lg1{flex:none;width:42px;height:32px}#marca i{flex:none;width:30px;height:22px;border-radius:50%;background:linear-gradient(var(--top),var(--mid) 35%,var(--hor) 58%,var(--near) 60%);box-shadow:0 0 0 2.5px currentColor}
-#topo .sp{flex:1}#vg{min-height:44px;font-weight:600;white-space:nowrap}
+#topo .sp{flex:1}#idi{min-height:44px;min-width:32px;font-weight:600}.lgs [aria-pressed=true]{background:var(--ink);color:#fff}#vg{min-height:44px;font-weight:600;white-space:nowrap}
 #doca{position:fixed;z-index:25;inset:auto 0 0;height:var(--dk);padding:0 4px env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(5,1fr);background:rgb(255 255 255/.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--ink2);box-shadow:0 -1px 0 var(--line)}
 #doca button{display:grid;justify-items:center;align-content:center;gap:3px;font-size:13px;font-weight:600;letter-spacing:-.01em;border-radius:14px}#doca svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}#doca [aria-current]{color:var(--ink)}#doca [aria-current] svg{stroke-width:2.4}
 #doca .voa svg{width:46px;height:46px;margin-top:-24px;padding:9px;border-radius:50%;background:var(--go);color:#fff;stroke:#fff;stroke-width:2.2;box-shadow:0 0 0 5px #fff,0 8px 18px rgb(255 90 31/.4)}
 @media(min-width:860px){#doca{inset:auto auto 18px 50%;transform:translateX(-50%);width:560px;height:68px;border-radius:34px;padding:0 14px;box-shadow:0 14px 44px rgb(4 10 18/.35)}:root{--dk:86px}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="lgj"><ellipse rx="87.5" ry="63.5"/></clipPath><clipPath id="lgc"><path d="M-110 -90H110V-60L60 -45L48 -8L24 6L-110 34Z"/></clipPath><symbol id="simb" viewBox="-101 -77 202 154"><ellipse rx="93.5" ry="69.5" fill="none" stroke="currentColor" stroke-width="13"/><g clip-path="url(#lgc)"><circle cx="-13" cy="15" r="35" fill="#ff5a1f"/></g><g clip-path="url(#lgj)"><path fill="currentColor" d="M-110 43L26 14.5C40 11.5 47 4.5 51 -6L61 -31H68.5C66.5 -7 62 7 49 16.5C37 25 12 32 -24 47L-110 86Z"/></g></symbol></svg>
-<header id="topo"><button id="marca" aria-label="Personalizar a marca"><svg class="lg1" aria-hidden="true"><use href="#simb"/></svg><i hidden></i><b></b></button><span class="sp"></span><button id="vg"></button><claude-share></claude-share></header>
+<header id="topo"><button id="marca" aria-label="Personalizar a marca"><svg class="lg1" aria-hidden="true"><use href="#simb"/></svg><i hidden></i><b data-nt></b></button><span class="sp"></span><button id="idi" aria-label="Idioma"></button><button id="vg"></button><claude-share></claude-share></header>
 <nav id="doca" aria-label="Secções">
 <button data-v="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Início</button>
 <button data-v="frota"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 0 1.6 1.2 1.6 3v3.6l7 4.2v2l-7-2.1v4l2.2 1.7V21L12 20l-3.8 1v-1.6l2.2-1.7v-4l-7 2.1v-2l7-4.2V6c0-1.8.6-3 1.6-3z"/></svg>Frota</button>
@@ -218,6 +219,6 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff;width:100%;max-width:
 </style>
 <dialog id="folha" aria-labelledby="ft"><div id="fc"></div></dialog>
 <div id="brinde" role="status"></div>
-<script type="module" src="home.js"></script>
+<script type="module" src="home.js?v=5"></script>
 </body>
 </html>

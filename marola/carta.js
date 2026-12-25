@@ -1,5 +1,6 @@
 /* The chart: real coastline (GSHHG), a water grid for routing, and the finger that steers. */
-import {clamp,cor} from './dados.js?v=3';
+import {clamp,cor} from'./dados.js?v=5';
+import{T as tr}from'./idioma.js?v=5';
 export const NM=1.852;
 export class Agua{
  constructor(d){Object.assign(this,d);const n=d.nx*d.ny,w=this.wet=new Uint8Array(n);let i=0,v=1;for(const r of d.runs){w.fill(v,i,i+r);i+=r;v^=1}
@@ -74,7 +75,7 @@ export class Carta{
    const big=on||hm;x.font=`${big?640:480} ${big?14:13}px Commissioner,sans-serif`;const w=x.measureText(p.n).width,h=16;for(const[ox,oy]of p.m?[[-w/2,-13],[11,4],[-w-11,4],[-w/2,23]]:[[-w/2,23],[11,4],[-w-11,4],[-w/2,-13]]){const X=a+ox,Y=b+oy,bx=[X-3,Y-h+3,X+w+3,Y+5];if(bx[0]<6||bx[2]>W-6||!free(bx))continue;let wet=0;for(let i=0;i<7;i++){const k=this.toK([X+w*i/6,Y-5]);const u=this.toK([X+w*i/6,Y-13]);wet+=A.isWet(...k)+A.isWet(...u)}if(wet&&wet<14)continue;box.push(bx);x.lineWidth=4;x.strokeStyle=wet?L.sea:'#ece5d7';x.strokeText(p.n,X,Y);x.fillStyle=wet?'#f3eee4':'#1b2a33';x.fillText(p.n,X,Y);break}}
   R.legs.forEach((l,i)=>{const[a,b]=f(l.pts.at(-1));x.beginPath();x.arc(a,b,9,0,7);x.fillStyle='#0b1a24';x.fill();x.strokeStyle='#e2c48f';x.lineWidth=1.6;x.stroke();x.fillStyle='#f3eee4';x.font='620 11.5px Commissioner,sans-serif';x.textAlign='center';x.fillText(i+1,a,b+4);x.textAlign='start'});
   /* scale, in nautical miles */
-  {const n=[.5,1,2,5,10,20].find(n=>n*NM*s>54)||20,w=n*NM*s,X=wide()?W-w-92:18,Y=H-this.cb.pad()[1]-26;x.strokeStyle='#f3eee4';x.lineWidth=1.2;x.beginPath();x.moveTo(X,Y-5);x.lineTo(X,Y);x.lineTo(X+w,Y);x.lineTo(X+w,Y-5);x.stroke();x.fillStyle='#f3eee4';x.font='480 13px Commissioner,sans-serif';x.fillText(`${String(n).replace('.',',')} ${n<=1?'milha':'milhas'}`,X+7,Y-7)}
+  {const n=[.5,1,2,5,10,20].find(n=>n*NM*s>54)||20,w=n*NM*s,X=wide()?W-w-92:18,Y=H-this.cb.pad()[1]-26;x.strokeStyle='#f3eee4';x.lineWidth=1.2;x.beginPath();x.moveTo(X,Y-5);x.lineTo(X,Y);x.lineTo(X+w,Y);x.lineTo(X+w,Y-5);x.stroke();x.fillStyle='#f3eee4';x.font='480 13px Commissioner,sans-serif';x.fillText(tr(`${String(n).replace('.',',')} ${n<=1?'milha':'milhas'}`),X+7,Y-7)}
   /* the boat: the one thing to take hold of */
   const nv=this.nav,tp=nv?nv.p:this.live?this.live.at(-1):this.tip(),pv=nv?nv.q:this.live?this.live.at(-4)||this.live[0]:(R.legs.at(-1)?.pts.at(-2)||null),c0=f(tp),d=pv?f(pv):[c0[0]-1,c0[1]],an=Math.atan2(c0[1]-d[1],c0[0]-d[0]),pr=!nv&&!this.live&&R.legs.length?22:0,c=[c0[0]+Math.cos(an)*pr,c0[1]+Math.sin(an)*pr];const k=this.pulse||0;if(!this.live&&!nv){x.strokeStyle='#f3eee4';x.lineWidth=1.3;x.globalAlpha=.75*(1-k);x.beginPath();x.arc(c[0],c[1],17+15*k,0,7);x.stroke();x.globalAlpha=1}
   x.save();x.translate(...c);x.rotate(an);x.fillStyle='#fff';x.strokeStyle='#0b1a24';x.lineWidth=1.6;x.beginPath();x.moveTo(17,0);x.bezierCurveTo(10,-7,0,-7.500,-12,-6);x.lineTo(-12,6);x.bezierCurveTo(0,7.500,10,7,17,0);x.closePath();x.fill();x.stroke();x.beginPath();x.moveTo(5,0);x.bezierCurveTo(2,-3.500,-3,-3.500,-6,-3);x.lineTo(-6,3);x.bezierCurveTo(-3,3.500,2,3.500,5,0);x.fillStyle='#0b1a24';x.fill();x.restore()}

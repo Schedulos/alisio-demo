@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Marola, barcos à sua hora</title>
-<meta name="description" content="Demonstração de uma app para passeios privados de barco: escolha a hora pela luz do dia, desenhe a rota e peça a reserva.">
-<meta property="og:title" content="Marola, barcos à sua hora"><meta property="og:description" content="Demonstração de app para passeios privados de barco."><meta property="og:type" content="website"><meta property="og:url" content="https://schedulos.github.io/alisio-demo/marola/"><meta property="og:image" content="https://schedulos.github.io/alisio-demo/marola/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Demonstração de app para passeios privados de barco, em seis idiomas.">
+<meta property="og:title" content="Marola, barcos à sua hora"><meta property="og:description" content="Demonstração de app para passeios privados de barco, em seis idiomas."><meta property="og:type" content="website"><meta property="og:url" content="https://schedulos.github.io/alisio-demo/marola"><meta property="og:image" content="https://schedulos.github.io/alisio-demo/marola/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a1c27">
 <link rel="preload" as="image" href="img/c-poente.webp"><link rel="preload" as="fetch" href="costa.json" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200'%3E%3Crect x='-100' y='-100' width='200' height='200' rx='44' fill='%230b1a24'/%3E%3Cg fill='none' stroke='%23c9b48a' stroke-width='9' stroke-linecap='round'%3E%3Cpath d='M-60 20C-40 2-20 2 0 20S40 38 60 20'/%3E%3Cpath d='M-34 -4A34 34 0 0 1 34 -4'/%3E%3C/g%3E%3C/svg%3E">
@@ -34,13 +34,14 @@ h1,h2,h3,.m{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;
 #topo{position:absolute;inset:0 0 auto;z-index:20;height:66px;padding:0 var(--g);display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--vela);will-change:transform}
 #marca{display:flex;align-items:center;gap:12px;min-height:44px}#marca svg{width:32px;height:32px;color:var(--ouro)}#marca b{font:400 17px/1 Marcellus,serif;letter-spacing:.26em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
 #sitio{min-height:44px;display:flex;align-items:center;gap:9px;font-weight:500;white-space:nowrap}#sitio svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.4}
+.lado{display:flex;align-items:center;gap:16px;min-width:0}#idi{min-height:44px;min-width:30px;font-size:15px;font-weight:600;letter-spacing:.04em;text-align:right}.lgs{display:grid}.lgs button{display:flex;align-items:center;justify-content:space-between;min-height:58px;font:400 24px/1.2 Marcellus,serif;border-top:1px solid var(--fio)}.lgs em{width:9px;height:9px;border-radius:50%}.lgs [aria-pressed=true]{color:var(--ouro)}.lgs [aria-pressed=true] em{background:var(--ouro)}
 body[data-c=claro] #topo{color:var(--ink)}body[data-c=claro] #marca svg{color:var(--bronze)}
 #doca{position:fixed;z-index:25;inset:auto 0 0;height:var(--dk);padding:0 4px env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(5,1fr);background:#0a1c27;color:#a3afb1}#doca button{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;font-size:13px;line-height:1.1;font-weight:500;white-space:nowrap}#doca svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;transition:color .25s}#doca [aria-current]{color:var(--vela)}#doca [aria-current] svg{color:var(--ouro)}#doca i{position:absolute;top:6px;left:calc(50% + 9px);min-width:17px;height:17px;border-radius:9px;background:var(--ouro);color:var(--ink);font:650 11.5px/17px Commissioner,sans-serif;font-style:normal;text-align:center}
 .vista{animation:entra .32s ease-out}@keyframes entra{from{opacity:0}}
 #faixa{position:fixed;z-index:24;inset:auto 0 var(--dk);display:flex;align-items:center;gap:14px;padding:11px var(--g) 11px;background:var(--deep);color:var(--vela)}#faixa .o{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:9px;fill:var(--deep)}#faixa p{flex:1;font-size:14.5px;line-height:1.35}#faixa b{display:block;font:400 21px/1.15 Marcellus,serif}#faixa .bt{width:auto;min-height:46px;padding:0 20px}
 @media(min-width:900px){#doca{inset:0 0 auto auto;height:66px;background:none;padding:0 calc(var(--g) - 13px);grid-template-columns:repeat(5,auto);gap:4px;z-index:26;position:absolute}#doca button{padding:0 13px;font-size:15.5px}#doca svg{display:none}#doca i{top:14px;left:calc(100% - 12px)}#doca [aria-current]::after{content:"";position:absolute;left:13px;right:13px;bottom:17px;height:1px;background:var(--ouro)}body{--dk:0px}#sitio{margin-right:auto;margin-left:26px}body[data-c=claro] #doca{color:var(--ink2)}body[data-c=claro] #doca [aria-current]{color:var(--ink)}body:not([data-c=claro]) #doca{color:var(--vela)}}
 </style>
-<header id="topo"><button id="marca" aria-label="Ver com outra marca"><svg aria-hidden="true"><use href="#simb"/></svg><b></b></button><button id="sitio" aria-label="Escolher a marina"><span></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg></button></header>
+<header id="topo"><button id="marca" aria-label="Ver com outra marca"><svg aria-hidden="true"><use href="#simb"/></svg><b data-nt></b></button><span class="lado"><button id="sitio" aria-label="Escolher a marina"><span></span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg></button><button id="idi" aria-label="Idioma"></button></span></header>
 <nav id="doca" aria-label="Secções"><button data-v="mar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-2.200 6-2.200 9 0s6 2.200 9 0M7.600 12.300a4.400 4.400 0 0 1 8.800 0M12 4.200v1.600M5.300 7.200l1.100 1.100M18.700 7.200l-1.100 1.100"/></svg>Mar</button><button data-v="rota"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.500" cy="18" r="2.300"/><circle cx="18.500" cy="6" r="2.300"/><path d="M7.800 18h5.700a3 3 0 0 0 0-6h-3a3 3 0 0 1 0-6h5.700"/></svg>Rota</button><button data-v="barcos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.500h18l-2.600 4.500H6zM11 12.500V3.500c4 2 6.500 5 7.200 9zM8.500 12.500V7.500C6.500 9 5.300 10.700 4.800 12.500z"/></svg>Barcos</button><button data-v="a-bordo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.700"/><circle cx="12" cy="12" r="5.200"/><path d="M8 13c1.300-1 2.700-1 4 0s2.700 1 4 0"/></svg>A bordo</button><button data-v="reservas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 6h15v14h-15zM4.500 10.500h15M8.500 3.800V7.500M15.500 3.800V7.500M9 15.300l2 1.900 4-3.900"/></svg>Reservas</button></nav>
 
 <style>
@@ -63,6 +64,8 @@ body[data-c=claro] #topo{color:var(--ink)}body[data-c=claro] #marca svg{color:va
 .vigia{display:grid;gap:34px;justify-items:center;text-align:center}.vigia .r{width:min(80vw,460px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 9px #0a1c27,0 0 0 10.5px var(--ouro)}.vigia img{width:100%;height:100%;object-fit:cover;object-position:46% 40%}.vigia p{max-width:30em;margin-top:14px;color:#dfe2df}
 @media(min-width:900px){.vigia{grid-template-columns:1fr 1fr;text-align:left;justify-items:start;align-items:center}.vigia .r{justify-self:end}}
 #pe{padding:clamp(100px,24vw,180px) var(--g) calc(var(--dk) + 46px);display:grid;justify-items:center;text-align:center;gap:16px}#pe svg{width:84px;height:84px;color:var(--ouro)}#pe b{font:400 clamp(30px,9vw,54px)/1 Marcellus,serif;letter-spacing:.3em;padding-left:.3em;margin-top:12px}#pe .nota{max-width:38em;color:#aab4b5;margin-top:14px}
+:is(:lang(en),:lang(fr),:lang(it),:lang(pl)) #cena h1{font-size:clamp(26px,9.1vw,104px)}@media(max-width:899px){:is(:lang(fr),:lang(it),:lang(pl)) #doca button{font-size:12.2px}}@media(min-width:900px){:is(:lang(en),:lang(fr),:lang(it),:lang(pl)) #cena h1{font-size:clamp(56px,6.2vw,100px)}}
+@media(min-width:900px){.lado{margin:0 auto 0 26px}}
 </style>
 <main>
 <section id="v-mar" class="vista">
@@ -72,7 +75,7 @@ body[data-c=claro] #topo{color:var(--ink)}body[data-c=claro] #marca svg{color:va
 <div class="chapa"><img src="img/b-enseada.webp" alt="Lancha fundeada em água turquesa" loading="lazy"><h2>Sete barcos, do semirrígido ao iate de 21 metros</h2><button class="bt" data-go="barcos">Ver os barcos</button></div>
 <div class="bl"><h2>Onde lançar âncora</h2><ul id="coves"></ul><button class="lk" id="mais" style="margin-top:18px">Ver todas</button></div>
 <div class="bl vigia"><div class="r"><img src="img/i-mestre.webp" alt="Camarote principal com cama de casal" loading="lazy"></div><div><h2>Adormecer fundeado</h2><p>Nos barcos com camarote pode passar a noite na última paragem e voltar de manhã, sem pressa.</p><button class="lk" data-go="a-bordo">Ver os camarotes</button></div></div>
-<footer id="pe"><svg aria-hidden="true"><use href="#simb"/></svg><b></b><p class="m" style="font-size:20px;color:var(--ouro)">O mar, à sua hora</p><p class="nota">Demonstração. Barcos, imagens, preços e serviços são exemplos, para adaptar a cada empresa. As marés são estimadas e o mapa não serve para navegar.</p><button class="lk" id="verMarca">Ver com a sua marca</button></footer>
+<footer id="pe"><svg aria-hidden="true"><use href="#simb"/></svg><b data-nt></b><p class="m" style="font-size:20px;color:var(--ouro)">O mar, à sua hora</p><p class="nota">Demonstração. Barcos, imagens, preços e serviços são exemplos, para adaptar a cada empresa. As marés são estimadas e o mapa não serve para navegar.</p><button class="lk" id="verMarca">Ver com a sua marca</button></footer>
 </section>
 
 <style>
@@ -138,6 +141,6 @@ body[data-c=claro] #topo{color:var(--ink)}body[data-c=claro] #marca svg{color:va
 <div id="faixa" hidden><svg class="o" aria-hidden="true"><use href="#onda"/></svg><p></p><button class="bt" data-rever>Rever</button></div>
 <dialog id="folha" aria-labelledby="ft"><div id="fdentro"><div id="fc"></div></div></dialog>
 <div id="aviso" role="status"></div><div id="mare" aria-hidden="true"></div>
-<script type="module" src="app.js?v=3"></script>
+<script type="module" src="app.js?v=5"></script>
 </body>
 </html>
