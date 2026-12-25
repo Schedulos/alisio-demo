@@ -1,5 +1,5 @@
 /* The chart: real coastline (GSHHG), a water grid for routing, and the finger that steers. */
-import {clamp,cor} from './dados.js';
+import {clamp,cor} from './dados.js?v=3';
 export const NM=1.852;
 export class Agua{
  constructor(d){Object.assign(this,d);const n=d.nx*d.ny,w=this.wet=new Uint8Array(n);let i=0,v=1;for(const r of d.runs){w.fill(v,i,i+r);i+=r;v^=1}

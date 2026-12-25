@@ -1,6 +1,6 @@
-import {pad,clamp,mix,hm,dur,eur,key,plus,dia,at,sol,solDia,mare,mareTxt,lua,luz,css,cor,REG,BARCOS,EXTRAS,SAIDAS,NOTA} from './dados.js';
-import {Mar} from './mar.js';
-import {Agua,Carta,gravura,comp,ponto,NM} from './carta.js';
+import {pad,clamp,mix,hm,dur,eur,key,plus,dia,at,sol,solDia,mare,mareTxt,lua,luz,css,cor,REG,BARCOS,EXTRAS,SAIDAS,NOTA} from './dados.js?v=3';
+import {Mar} from './mar.js?v=3';
+import {Agua,Carta,gravura,comp,ponto,NM} from './carta.js?v=3';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=matchMedia('(min-width:900px)');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),X='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
 const TABS=['mar','rota','barcos','a-bordo','reservas'],M0=360,M1=1260,hoje=key(new Date),sab=plus(hoje,((6-new Date().getDay()+7)%7)||7);
